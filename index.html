@@ -1,39 +1,103 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Find X AI Video Studio</title>
+
 <style>
-body{margin:0;padding:20px;background:#090812;color:white;font-family:Arial}
-h1{color:#bd85ff}
-.card{background:#191426;padding:20px;border-radius:15px;margin-top:20px}
-textarea,select{width:100%;padding:13px;margin:10px 0;background:#100d1b;color:white;border:1px solid #7548a5;border-radius:8px}
-textarea{height:110px}
-button{width:100%;padding:15px;background:#7545e8;color:white;border:0;border-radius:10px;font-weight:bold}
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: #090812;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+h1 {
+  color: #bd85ff;
+  text-align: center;
+}
+
+.subtitle {
+  text-align: center;
+  color: #aaa;
+}
+
+.card {
+  background: #191426;
+  padding: 20px;
+  border-radius: 15px;
+  margin-top: 25px;
+  border: 1px solid #39265a;
+}
+
+textarea, select {
+  width: 100%;
+  padding: 14px;
+  margin: 10px 0;
+  background: #100d1b;
+  color: white;
+  border: 1px solid #7548a5;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+textarea {
+  height: 120px;
+  resize: vertical;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(90deg,#7545e8,#a044ff);
+  color: white;
+  border: 0;
+  border-radius: 10px;
+  font-weight: bold;
+  font-size: 16px;
+  margin-top: 12px;
+}
+
+#result {
+  color: #d7baff;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
 </style>
 </head>
+
 <body>
+
 <h1>✦ FIND X AI</h1>
-<p>AI VIDEO GENERATOR STUDIO</p>
+<p class="subtitle">AI VIDEO GENERATOR STUDIO</p>
+
 <div class="card">
-<h2>Create Your AI Video</h2>
-<textarea id="prompt" placeholder="Write your video story here..."></textarea>
-<select id="style">
-<option>Cinematic</option>
-<option>Realistic</option>
-<option>Animation</option>
-<option>Fantasy</option>
-</select>
-<select id="format">
-<option>9:16 Shorts</option>
-<option>16:9 YouTube</option>
-</select>
-<button onclick="generate()">GENERATE VIDEO</button>
-<p id="result"></p>
+  <h2>Create Your AI Video</h2>
+
+  <textarea id="prompt" placeholder="Write your video story here..."></textarea>
+
+  <select id="style">
+    <option value="Cinematic">Cinematic</option>
+    <option value="Realistic">Realistic</option>
+    <option value="Animation">Animation</option>
+    <option value="Fantasy">Fantasy</option>
+  </select>
+
+  <select id="format">
+    <option value="9:16 Shorts">9:16 Shorts</option>
+    <option value="16:9 YouTube">16:9 YouTube</option>
+  </select>
+
+  <button id="generateBtn" onclick="generate()">GENERATE VIDEO</button>
+
+  <p id="result"></p>
 </div>
-<script>
 
 <script>
 const API_URL = "https://find-x-ai-backend.arshinde22.workers.dev";
@@ -41,12 +105,15 @@ const API_URL = "https://find-x-ai-backend.arshinde22.workers.dev";
 async function generate() {
   const prompt = document.getElementById("prompt").value.trim();
   const result = document.getElementById("result");
+  const button = document.getElementById("generateBtn");
 
   if (!prompt) {
     result.innerText = "Please enter your video prompt!";
     return;
   }
 
+  button.disabled = true;
+  button.innerText = "PLEASE WAIT...";
   result.innerText = "Connecting to Find X AI Backend...";
 
   try {
@@ -55,19 +122,22 @@ async function generate() {
       headers: {"Content-Type": "application/json"},
       body: JSON.stringify({
         prompt: prompt,
-        style: document.getElementById("style").value
+        style: document.getElementById("style").value,
+        format: document.getElementById("format").value
       })
     });
 
     const data = await response.json();
+    result.innerText = data.message || data.error || "Something went wrong.";
 
-    result.innerText = data.message || data.error;
   } catch (error) {
     result.innerText = "Connection failed. Please try again.";
   }
+
+  button.disabled = false;
+  button.innerText = "GENERATE VIDEO";
 }
 </script>
 
-</script>
 </body>
 </html>
