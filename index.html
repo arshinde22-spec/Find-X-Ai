@@ -34,12 +34,40 @@ button{width:100%;padding:15px;background:#7545e8;color:white;border:0;border-ra
 <p id="result"></p>
 </div>
 <script>
-function generate(){
-let p=document.getElementById('prompt').value;
-document.getElementById('result').innerText=p?
-'Your prompt is ready! AI API connection is coming next.':
-'Please write your video prompt first.';
+
+<script>
+const API_URL = "https://find-x-ai-backend.arshinde22.workers.dev";
+
+async function generate() {
+  const prompt = document.getElementById("prompt").value.trim();
+  const result = document.getElementById("result");
+
+  if (!prompt) {
+    result.innerText = "Please enter your video prompt!";
+    return;
+  }
+
+  result.innerText = "Connecting to Find X AI Backend...";
+
+  try {
+    const response = await fetch(API_URL + "/generate", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        prompt: prompt,
+        style: document.getElementById("style").value
+      })
+    });
+
+    const data = await response.json();
+
+    result.innerText = data.message || data.error;
+  } catch (error) {
+    result.innerText = "Connection failed. Please try again.";
+  }
 }
+</script>
+
 </script>
 </body>
 </html>
