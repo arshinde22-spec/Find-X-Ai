@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find X AI Video Studio</title>
+<style>
+body{margin:0;padding:20px;background:#090812;color:white;font-family:Arial}
+h1{color:#bd85ff}
+.card{background:#191426;padding:20px;border-radius:15px;margin-top:20px}
+textarea,select{width:100%;padding:13px;margin:10px 0;background:#100d1b;color:white;border:1px solid #7548a5;border-radius:8px}
+textarea{height:110px}
+button{width:100%;padding:15px;background:#7545e8;color:white;border:0;border-radius:10px;font-weight:bold}
+</style>
+</head>
+<body>
+<h1>✦ FIND X AI</h1>
+<p>AI VIDEO GENERATOR STUDIO</p>
+<div class="card">
+<h2>Create Your AI Video</h2>
+<textarea id="prompt" placeholder="Write your video story here..."></textarea>
+<select id="style">
+<option>Cinematic</option>
+<option>Realistic</option>
+<option>Animation</option>
+<option>Fantasy</option>
+</select>
+<select id="format">
+<option>9:16 Shorts</option>
+<option>16:9 YouTube</option>
+</select>
+<button onclick="generate()">GENERATE VIDEO</button>
+<p id="result"></p>
+</div>
+<script>
+function generate(){
+let p=document.getElementById('prompt').value;
+document.getElementById('result').innerText=p?
+'Your prompt is ready! AI API connection is coming next.':
+'Please write your video prompt first.';
+}
+</script>
+</body>
+</html>
